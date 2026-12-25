@@ -7,7 +7,7 @@
   "author": "Neoground GmbH",
   "license": "MIT",
   "dependencies": {
-    "sass": "1.108.2"
+    "sass": "2.3.0"
   },
   "resolutions": {
     "immutable": "^5.1.9"
