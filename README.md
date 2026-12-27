@@ -120,4 +120,4 @@ yarn run build
   - [WeeWX](https://weewx.com), Material Design for Bootstrap (MDB), [ApexCharts](https://apexcharts.com), [MomentJS](https://momentjs.com), [Weather Icons](https://erikflowers.github.io/weather-icons/), and Paho MQTT.
   - **Weather Forecast:** [Open-Meteo API](https://open-meteo.com) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
   - **Regional Earthquakes & Maps:** [Leaflet 1.9.4](https://leafletjs.com/) (BSD-2-Clause), [USGS Earthquake Hazards Program & Quaternary Fault and Fold Database](https://earthquake.usgs.gov/) (U.S. Public Domain), [Natural Earth](https://www.naturalearthdata.com/) vector basemap (Public Domain), and [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL).
-- **License:** Distributed under the original [LICENSE](LICENSE).
+- **License:** Distributed under the [GNU General Public License v3.0 or later](LICENSE). See [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) for upstream and third-party license notices.

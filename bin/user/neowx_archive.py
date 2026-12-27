@@ -1,7 +1,8 @@
 #
 # Copyright (c) 2026 NeowxArchiveGenerator Extension for NeoWX Material
 #
-# Distributed under the terms of the GNU GENERAL PUBLIC LICENSE
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Distributed under the terms of the GNU General Public License v3.0 or later
 #
 
 """Provides advanced archive generation with ISO week spans, nested directory routing,
@@ -57,7 +58,7 @@ except ImportError:
         filename = filename.replace('YYYY', '%Y').replace('MM', '%m').replace('DD', '%d').replace('WW', '%V')
         return dt.strftime(filename)
 
-VERSION = "1.2.2"
+VERSION = "1.2.3"
 
 log = logging.getLogger(__name__)
 

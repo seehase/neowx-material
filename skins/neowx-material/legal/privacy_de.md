@@ -1,4 +1,4 @@
-# Datenschutzerklärung / Privacy Policy
+# Datenschutzerklärung
 
 {{#if address_inline}}
 

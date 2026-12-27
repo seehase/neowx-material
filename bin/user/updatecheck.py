@@ -1,7 +1,8 @@
 #
 # Copyright (c) 2025-2026 UpdateCheck Extension for NeoWX Material
 #
-# Distributed under the terms of the GNU GENERAL PUBLIC LICENSE
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Distributed under the terms of the GNU General Public License v3.0 or later
 #
 
 """Extends the Cheetah generator search list to check for skin and WeeWX updates.
@@ -62,7 +63,7 @@ except ImportError:
         def __init__(self, generator):
             self.generator = generator
 
-VERSION = "1.1.0"
+VERSION = "1.1.1"
 
 log = logging.getLogger(__name__)
 
