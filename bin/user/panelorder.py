@@ -1,7 +1,8 @@
 #
 # Copyright (c) 2026 PanelOrder Extension for NeoWX Material
 #
-# Distributed under the terms of the GNU GENERAL PUBLIC LICENSE
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Distributed under the terms of the GNU General Public License v3.0 or later
 #
 
 """Parses the skin's page layout out of skin.conf so the templates don't have to.
@@ -137,7 +138,7 @@ except ImportError:
 
 log = logging.getLogger(__name__)
 
-VERSION = "2.7.0"
+VERSION = "2.7.1"
 
 # Segment types.  'type' is None for a section with no title, whose items
 # render loose rather than inside a panel.

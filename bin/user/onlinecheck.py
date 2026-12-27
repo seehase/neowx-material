@@ -1,7 +1,8 @@
 #
 # Copyright (c) 2025 OnlineCheck Extension for NeoWX Material
 #
-# Distributed under the terms of the GNU GENERAL PUBLIC LICENSE
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Distributed under the terms of the GNU General Public License v3.0 or later
 #
 
 """Provides a simple online/offline check for weewx skins.
@@ -46,7 +47,7 @@ except ImportError:
     # Fallback for running outside of weewx
     SearchList = object
 
-VERSION = "1.0.7"
+VERSION = "1.0.8"
 
 log = logging.getLogger(__name__)
 
