@@ -10,7 +10,7 @@ def loader():
 class BasicInstaller(ExtensionInstaller):
     def __init__(self):
         super(BasicInstaller, self).__init__(
-            version="2.3.2",
+            version="2.4.1",
             name="neowx-material",
             description="The most versatile and modern weewx skin",
             author="Neoweewx",
@@ -179,6 +179,8 @@ class BasicInstaller(ExtensionInstaller):
                         "skins/neowx-material/lang/pl.conf",
                         "skins/neowx-material/lang/se.conf",
                         "skins/neowx-material/lang/sk.conf",
+                        "skins/neowx-material/legal/impressum.md",
+                        "skins/neowx-material/legal/privacy.md",
                         "skins/neowx-material/manifest.json.tmpl",
                         "skins/neowx-material/month-%Y-%m.html.tmpl",
                         "skins/neowx-material/inc/panel_header.inc",
@@ -430,7 +432,8 @@ class BasicInstaller(ExtensionInstaller):
                         "bin/user/updatecheck.py",
                         "bin/user/onlinecheck.py",
                         "bin/user/panelorder.py",
-                        "bin/user/neowx_archive.py"
+                        "bin/user/neowx_archive.py",
+                        "bin/user/legal.py"
                     ]
                 ),
             ],

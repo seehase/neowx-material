@@ -19,10 +19,10 @@
     <div class="collapse nwm-footer-drawer" id="nwm-footer-drawer">
         <div class="container-fluid py-4 px-3 px-md-5">
 
-            #set $show_uptime_col = ($Extras.Footer.show_uptime == "yes" or $Extras.Footer.box_title != "" or $Extras.Footer.box_content != "")
+            #set $show_station_info_col = ($Extras.Footer.get('show_about_data', 'yes') == "yes" or $Extras.Footer.show_uptime == "yes" or $Extras.Footer.box_title != "" or $Extras.Footer.box_content != "")
             #set $show_links_col = ($Extras.Footer.link1_url != "" or $Extras.Footer.link2_url != "" or $Extras.Footer.link3_url != "" or $Extras.Footer.link4_url != "")
             #set $col_count = 1
-            #if $show_uptime_col
+            #if $show_station_info_col
                 #set $col_count = $col_count + 1
             #end if
             #if $show_links_col
@@ -37,24 +37,18 @@
                 #set $col_class = "col-12 mb-3 mb-md-0"
             #end if
 
+            #set $legal_data = $legal if $varExists('legal') else None
+            #set $show_legal_impressum = bool($legal_data and $legal_data.get('show_impressum'))
+            #set $show_legal_privacy = bool($legal_data and $legal_data.get('show_privacy'))
+
             <div class="row justify-content-center">
 
-                <!-- Col 1: About / Hardware -->
+                <!-- Col 1: About / Legal -->
                 <div class="$col_class nwm-footer-col">
                     <h6 class="nwm-footer-heading">
                         <i class="mdi mdi-information-outline mr-2"></i>$gettext("about")
                     </h6>
                     <div class="nwm-footer-card">
-                        #if $Extras.Footer.get('show_about_data', 'yes') == "yes"
-                            <div class="nwm-footer-meta-row">
-                                <span class="nwm-footer-meta-label">$gettext("hardware")</span>
-                                <span class="nwm-footer-meta-value">$station.hardware</span>
-                            </div>
-                            <div class="nwm-footer-meta-row">
-                                <span class="nwm-footer-meta-label">$gettext("altitude")</span>
-                                <span class="nwm-footer-meta-value">$station.altitude</span>
-                            </div>
-                        #end if
                         #if $Extras.Footer.show_telemetry == "yes"
                             <div class="nwm-footer-meta-row">
                                 <span class="nwm-footer-meta-label">$gettext("telemetry")</span>
@@ -73,19 +67,49 @@
                                 </button>
                             </span>
                         </div>
+                        #if $show_legal_impressum
+                            <div class="nwm-footer-meta-row">
+                                <span class="nwm-footer-meta-label">$gettext("imprint")</span>
+                                <span class="nwm-footer-meta-value">
+                                    <button type="button" class="nwm-footer-btn-chip" data-toggle="modal" data-target="#nwm-legal-impressum-modal" style="cursor:pointer;">
+                                        <i class="mdi mdi-scale-balance mr-1"></i>$gettext("imprint")
+                                    </button>
+                                </span>
+                            </div>
+                        #end if
+                        #if $show_legal_privacy
+                            <div class="nwm-footer-meta-row">
+                                <span class="nwm-footer-meta-label">$gettext("privacy")</span>
+                                <span class="nwm-footer-meta-value">
+                                    <button type="button" class="nwm-footer-btn-chip" data-toggle="modal" data-target="#nwm-legal-privacy-modal" style="cursor:pointer;">
+                                        <i class="mdi mdi-shield-lock-outline mr-1"></i>$gettext("privacy")
+                                    </button>
+                                </span>
+                            </div>
+                        #end if
                         #if $Extras.Footer.about != ""
                             <p class="nwm-footer-about-text mt-2 mb-0">$Extras.Footer.about</p>
                         #end if
                     </div>
                 </div>
 
-                <!-- Col 2: System Status / Live Uptimes -->
-                #if $show_uptime_col
+                <!-- Col 2: Station Information -->
+                #if $show_station_info_col
                     <div class="$col_class nwm-footer-col">
                         <h6 class="nwm-footer-heading">
-                            <i class="mdi mdi-server-network mr-2"></i>$gettext("station_uptime")
+                            <i class="mdi mdi-server-network mr-2"></i>$gettext("station_information")
                         </h6>
                         <div class="nwm-footer-card">
+                            #if $Extras.Footer.get('show_about_data', 'yes') == "yes"
+                                <div class="nwm-footer-meta-row">
+                                    <span class="nwm-footer-meta-label">$gettext("hardware")</span>
+                                    <span class="nwm-footer-meta-value">$station.hardware</span>
+                                </div>
+                                <div class="nwm-footer-meta-row">
+                                    <span class="nwm-footer-meta-label">$gettext("altitude")</span>
+                                    <span class="nwm-footer-meta-value">$station.altitude</span>
+                                </div>
+                            #end if
                             #if $Extras.Footer.show_uptime == "yes"
                                 <div class="nwm-footer-meta-row">
                                     <span class="nwm-footer-meta-label">$gettext("station_uptime")</span>
@@ -174,10 +198,16 @@
                     #if $Extras.Footer.imprint_url != ""
                         <span class="nwm-sep">&bull;</span>
                         <span class="nwm-footer-item"><a href="$Extras.Footer.imprint_url" target="_blank" rel="noopener">$Extras.Footer.imprint_label</a></span>
+                    #else if $show_legal_impressum
+                        <span class="nwm-sep">&bull;</span>
+                        <span class="nwm-footer-item"><a href="#nwm-legal-impressum-modal" data-toggle="modal" data-target="#nwm-legal-impressum-modal">$gettext("imprint")</a></span>
                     #end if
                     #if $Extras.Footer.privacy_url != ""
                         <span class="nwm-sep">&bull;</span>
                         <span class="nwm-footer-item"><a href="$Extras.Footer.privacy_url" target="_blank" rel="noopener">$Extras.Footer.privacy_label</a></span>
+                    #else if $show_legal_privacy
+                        <span class="nwm-sep">&bull;</span>
+                        <span class="nwm-footer-item"><a href="#nwm-legal-privacy-modal" data-toggle="modal" data-target="#nwm-legal-privacy-modal">$gettext("privacy")</a></span>
                     #end if
                     #set $show_forecast_attribution = False
                     #if $varExists('forecast')
@@ -260,6 +290,62 @@
     </div>
 
 </footer>
+
+#if $show_legal_impressum
+    #set $impressum_modal_title = $legal_data.get('impressum_title') or $gettext("imprint")
+    <div class="modal fade nwm-legal-modal" id="nwm-legal-impressum-modal" tabindex="-1" role="dialog"
+         aria-labelledby="nwm-legal-impressum-title" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable" role="document">
+            <div class="modal-content text-left shadow-lg">
+                <div class="modal-header">
+                    <h5 class="modal-title font-weight-bold d-flex align-items-center" id="nwm-legal-impressum-title">
+                        <i class="mdi mdi-scale-balance mr-2"></i>
+                        <span>$impressum_modal_title</span>
+                    </h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="$gettext('close')" title="$gettext('close')">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body nwm-legal-content">
+                    $legal_data.get('impressum_html', '')
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-sm btn-outline-secondary" data-dismiss="modal">
+                        $gettext("close")
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+#end if
+
+#if $show_legal_privacy
+    #set $privacy_modal_title = $legal_data.get('privacy_title') or $gettext("privacy")
+    <div class="modal fade nwm-legal-modal" id="nwm-legal-privacy-modal" tabindex="-1" role="dialog"
+         aria-labelledby="nwm-legal-privacy-title" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable" role="document">
+            <div class="modal-content text-left shadow-lg">
+                <div class="modal-header">
+                    <h5 class="modal-title font-weight-bold d-flex align-items-center" id="nwm-legal-privacy-title">
+                        <i class="mdi mdi-shield-lock-outline mr-2"></i>
+                        <span>$privacy_modal_title</span>
+                    </h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="$gettext('close')" title="$gettext('close')">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body nwm-legal-content">
+                    $legal_data.get('privacy_html', '')
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-sm btn-outline-secondary" data-dismiss="modal">
+                        $gettext("close")
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+#end if
 
 <script>
 (function () {

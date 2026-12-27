@@ -18,6 +18,7 @@ This document provides architectural context, template rules, and development gu
 ```
 neowx-material/
 ├── AGENTS.md                          # AI context & contributor guidelines (this file)
+├── .github/skills/                    # Repository-local AI agent skills (SKILL.md)
 ├── install.py                         # WeeWX extension installer manifest (files_to_install)
 ├── update_version.sh                  # Project version bump script
 ├── bin/user/                          # Python extensions for WeeWX
@@ -76,3 +77,13 @@ neowx-material/
 
 ### Create plan first
 - before implementing any changes create a plan.md file in the docs/plans/ folder and describe what you are going to do.  get my approval before implementing it.
+
+### Repository Skills (`.github/skills/`)
+
+- Always check `.github/skills/*/SKILL.md` for repository-specific skills and
+  follow their instructions whenever a skill's description or trigger matches
+  the user's request.
+- Before executing a matching task (for example, creating a PR description with
+  `.github/skills/create-pr-description/SKILL.md` or editing Markdown files with
+  `.github/skills/markdown-linting/SKILL.md`), read the corresponding `SKILL.md`
+  and strictly adhere to its workflow, rules, and output format.
